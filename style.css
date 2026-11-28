@@ -93,6 +93,14 @@ nav ul{
     padding: 1rem;
     background-color: var(--card-color);
 }
+/*transition*/
+a {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+a:hover {
+    color: #ff6600;
+}
 
 /* Tablet */
 @media (min-width: 40em) {
@@ -172,7 +180,14 @@ nav ul{
 
 /* Omezení animací */
 @media (prefers-reduced-motion: reduce) {
-
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* Omezení průhlednosti */
