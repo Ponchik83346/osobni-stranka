@@ -150,7 +150,24 @@ nav ul{
 
 /* Vyšší kontrast */
 @media (prefers-contrast: more) {
+    body {
+        background-color: white;
+        color: black;
+        background-image: none;
+    }
 
+    .card {
+        border: 2px solid black;
+    }
+
+    a {
+        color: #0000cc;
+        text-decoration: none;
+    }
+
+    h1, h2, h3 {
+        color: black;
+    }
 }
 
 /* Omezení animací */
