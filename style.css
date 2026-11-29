@@ -38,9 +38,9 @@ img {
     height: auto;
 }
 a {
-    color: var(--link-color);
+    color: #0000cc;
+    text-decoration: underline;
 }
-
 /* focus visible */
 :focus-visible {
     outline: 3px solid #ff6600;
