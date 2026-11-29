@@ -87,6 +87,10 @@ nav{
 nav ul{
     flex-wrap: wrap;
 }
+nav a {
+    display: inline-block;
+    padding: 0.5rem;
+}
 
 /*card*/
 .card {
@@ -101,7 +105,7 @@ a {
 }
 
 a:hover {
-    color: #ff6600;
+    text-decoration: underline;
 }
 
 /* Tablet */
