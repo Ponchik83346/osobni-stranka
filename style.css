@@ -4,7 +4,7 @@
     --bg-color: #ffffff;
     --text-color: #222222;
     --card-color: #f0f0f0;
-    --link-color: #0645ad;
+    --link-color: #003580;
     --card-color-rgb: 240, 240, 240;
 }
 
@@ -38,7 +38,7 @@ img {
     height: auto;
 }
 a {
-    color: #0000cc;
+    color: var(--link-color);
     text-decoration: underline;
 }
 /* focus visible */
@@ -158,7 +158,7 @@ a:hover {
         --bg-color: #121212;
         --text-color: #f5f5f5;
         --card-color: #242424;
-        --link-color: #8ab4f8;
+        --link-color: #a8c7ff;
         --card-color-rgb: 36, 36, 36;
     }
 }
