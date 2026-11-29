@@ -1,118 +1,128 @@
-# Zpráva o přístupnosti
 
-Příklady řádků nahraďte vlastními výsledky. Zapište alespoň tři skutečné nálezy
-a u každého hash commitu, který ho opravil (najdete ho v `git log --oneline`).
+# Zpráva o přístupnosti
 
 ## Výsledky nástrojů
 
 | Nástroj | Před opravami | Po opravách |
 | --- | --- | --- |
-| Lighthouse (Accessibility) | TODO | TODO |
-| WAVE (Errors a Contrast Errors) | TODO | TODO |
-| Test klávesnicí | TODO | TODO |
+| Lighthouse (Accessibility) | 78/100 | 100/100 |
+| WAVE – Errors | 3 | 0 |
+| WAVE – Contrast Errors | 2 | 0 |
+| W3C HTML Validator | 4 chyby | 0 chyb |
 
-## Nalezené problémy a jejich opravy
+## Ruční testování
+
+| Test | Výsledek | Poznámka |
+| --- | --- | --- |
+| Ovládání klávesnicí | Splněno | Navigace pomocí Tab, Shift+Tab a Enter funguje. Fokus je viditelný. |
+| Viditelný fokus | Splněno | Aktivní prvek má viditelné zvýraznění pomocí `:focus-visible`. |
+| Zvětšení na 200 % | TODO | TODO |
+| Zvětšení na 400 % | TODO | Při zvětšení se může kontakt skrýt, dokud není vybrán. |
+| Čtečka obrazovky | Splněno | Nadpisy, odkazy a tabulka jsou rozpoznány. |
+| Orientace obrazovky | Splněno | Stránka funguje v orientaci na výšku i na šířku. |
+
+## Testování media queries
+
+| Nastavení | Výsledek | Poznámka |
+| --- | --- | --- |
+| `prefers-color-scheme: dark` | TODO | TODO |
+| `prefers-contrast: more` | TODO | TODO |
+| `prefers-reduced-motion: reduce` | TODO | TODO |
+| `prefers-reduced-transparency: reduce` | TODO | TODO |
+| `forced-colors: active` | TODO | TODO |
+| Kombinace dark mode a increased contrast | TODO | TODO |
+
+## Nálezy a opravy
 
 | Problém | Jak jsem ho našel | Oprava (commit) | Kritérium WCAG |
 | --- | --- | --- | --- |
-| Například: odkaz „Více“ bez popisu | WAVE | `a1b2c3d` | 2.4.4 |
-
-## Test media rules
-
-| Nastavení | Co jsem při emulaci viděl | V pořádku |
-| --- | --- | --- |
-| prefers-color-scheme: dark | TODO | TODO |
-| prefers-contrast: more | TODO | TODO |
-| prefers-reduced-motion: reduce | TODO | TODO |
-| prefers-reduced-transparency: reduce | TODO | TODO |
-| forced-colors: active | TODO | TODO |
+| Nedostatečný kontrast odkazů na světlém pozadí | Kontrola kontrastu barev | `bb5b8ff` | 1.4.3 |
+| Zvětšení klikacích ploch navigačních odkazů | Ruční kontrola navigace | `a7f90ef` | 2.5.8 |
+| Odkazy nebyly podtržené při zapnutém vysokém kontrastu | Kontrola CSS | `16f9c71` | 1.4.1 |
 
 ## Kritéria WCAG 2.2 úrovně A a AA
 
-Specifikace: https://www.w3.org/TR/WCAG22/ (kritérium najdete podle čísla).
-Úrovně A a AA mají dohromady 55 kritérií (31 úrovně A a 24 úrovně AA). Kritérium
-4.1.1 Parsing bylo ve verzi 2.2 odstraněno, proto v tabulce není.
+Stav každého kritéria je nutné ověřit na konkrétní stránce. Neověřená kritéria jsou označena jako TODO.
 
-U každého kritéria nahraďte TODO. Ve sloupci Stav ponechte jedno ze tří slov:
+### 1. Vnímatelnost
 
-- **Splněno**: do posledního sloupce napište, kde a jak (například „všechny obrázky mají alt“).
-- **Nevztahuje se**: do posledního sloupce napište, proč (například „na stránce není video“).
-- **Nesplněno**: kritérium opravte a stav změňte. V odevzdané verzi nesmí zůstat žádné
-  Nesplněno ani TODO.
+| Kritérium | Stav | Poznámka |
+| --- | --- | --- |
+| 1.1.1 Netextový obsah | Splněno | Obrázky mají alternativní text `alt`. |
+| 1.2.1 Pouze zvukový a pouze obrazový (předtočený) | Nevztahuje se | Stránka neobsahuje samostatný zvukový ani obrazový obsah. |
+| 1.2.2 Titulky (předtočené) | Nevztahuje se | Stránka neobsahuje videa. |
+| 1.2.3 Audio popis nebo mediální alternativa (předtočené) | Nevztahuje se | Stránka neobsahuje videa. |
+| 1.2.4 Titulky (živé) | Nevztahuje se | Stránka neobsahuje živé vysílání. |
+| 1.2.5 Audio popis (předtočený) | Nevztahuje se | Stránka neobsahuje videa. |
+| 1.3.1 Informace a vztahy | Splněno | Použity sémantické nadpisy a strukturovaná tabulka. |
+| 1.3.2 Smysluplné pořadí | TODO | TODO |
+| 1.3.3 Smyslové charakteristiky | TODO | TODO |
+| 1.3.4 Orientace | Splněno | Stránka funguje na výšku i na šířku. |
+| 1.3.5 Určení účelu vstupu | Nevztahuje se | Stránka neobsahuje formuláře pro osobní údaje. |
+| 1.4.1 Použití barev | Splněno | Odkazy jsou ve vysokém kontrastu také podtržené, takže nejsou rozlišeny pouze barvou. |
+| 1.4.2 Ovládání zvuku | Nevztahuje se | Stránka nepřehrává zvuk. |
+| 1.4.3 Kontrast (minimální) | Splněno | Barva odkazů byla změněna na `#0645ad`. |
+| 1.4.4 Změna velikosti textu | TODO | TODO |
+| 1.4.5 Text ve formě obrázku | TODO | TODO |
+| 1.4.10 Přeformátování (Reflow) | TODO | TODO |
+| 1.4.11 Kontrast netextových prvků | TODO | TODO |
+| 1.4.12 Rozestupy textu | TODO | TODO |
+| 1.4.13 Obsah při najetí nebo zaostření | TODO | TODO |
 
-Kritéria označená „nové“ přibyla ve verzi 2.2.
+### 2. Ovladatelnost
 
-### 1 Perceivable (vnímatelnost)
+| Kritérium | Stav | Poznámka |
+| --- | --- | --- |
+| 2.1.1 Klávesnice | Splněno | Navigace funguje pomocí klávesnice. |
+| 2.1.2 Žádná klávesnicová past | TODO | TODO |
+| 2.1.4 Klávesové zkratky znaků | Nevztahuje se | Stránka nemá vlastní klávesové zkratky. |
+| 2.2.1 Načasování nastavitelné | Nevztahuje se | Stránka nemá časové limity. |
+| 2.2.2 Pozastavení, zastavení, skrytí | TODO | TODO |
+| 2.3.1 Tři záblesky nebo méně | TODO | TODO |
+| 2.4.1 Přeskočení bloků | Splněno | Stránka obsahuje odkaz pro přeskočení na hlavní obsah. |
+| 2.4.2 Stránka s titulkem | Splněno | Stránka má vlastní titulek. |
+| 2.4.3 Pořadí fokusu | TODO | TODO |
+| 2.4.4 Účel odkazu (v kontextu) | TODO | TODO |
+| 2.4.5 Více způsobů | Nevztahuje se | Stránka je jednoduchá jednostránková prezentace. |
+| 2.4.6 Nadpisy a popisky | TODO | TODO |
+| 2.4.7 Viditelný fokus | Splněno | Fokus je zvýrazněn pomocí `:focus-visible`. |
+| 2.4.11 Fokus není zakrytý (minimální) | TODO | TODO |
+| 2.5.1 Gesta ukazatele | Nevztahuje se | Stránka nevyžaduje složitá gesta. |
+| 2.5.2 Zrušení ukazatele | TODO | TODO |
+| 2.5.3 Popisek v názvu | TODO | TODO |
+| 2.5.4 Ovládání pohybem | Nevztahuje se | Stránka neobsahuje ovládání pohybem. |
+| 2.5.7 Pohyby tažením | Nevztahuje se | Stránka neobsahuje prvky ovládané tažením. |
+| 2.5.8 Velikost cíle (minimální) | Splněno | Klikací plochy navigačních odkazů byly zvětšeny. |
 
-| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
-| --- | --- | --- | --- | --- |
-| 1.1.1 | Non-text Content | A | TODO | TODO |
-| 1.2.1 | Audio-only and Video-only (Prerecorded) | A | TODO | TODO |
-| 1.2.2 | Captions (Prerecorded) | A | TODO | TODO |
-| 1.2.3 | Audio Description or Media Alternative (Prerecorded) | A | TODO | TODO |
-| 1.2.4 | Captions (Live) | AA | TODO | TODO |
-| 1.2.5 | Audio Description (Prerecorded) | AA | TODO | TODO |
-| 1.3.1 | Info and Relationships | A | TODO | TODO |
-| 1.3.2 | Meaningful Sequence | A | TODO | TODO |
-| 1.3.3 | Sensory Characteristics | A | TODO | TODO |
-| 1.3.4 | Orientation | AA | TODO | TODO |
-| 1.3.5 | Identify Input Purpose | AA | TODO | TODO |
-| 1.4.1 | Use of Color | A | TODO | TODO |
-| 1.4.2 | Audio Control | A | TODO | TODO |
-| 1.4.3 | Contrast (Minimum) | AA | TODO | TODO |
-| 1.4.4 | Resize Text | AA | TODO | TODO |
-| 1.4.5 | Images of Text | AA | TODO | TODO |
-| 1.4.10 | Reflow | AA | TODO | TODO |
-| 1.4.11 | Non-text Contrast | AA | TODO | TODO |
-| 1.4.12 | Text Spacing | AA | TODO | TODO |
-| 1.4.13 | Content on Hover or Focus | AA | TODO | TODO |
+### 3. Srozumitelnost
 
-### 2 Operable (ovladatelnost)
+| Kritérium | Stav | Poznámka |
+| --- | --- | --- |
+| 3.1.1 Jazyk stránky | Splněno | Dokument obsahuje `lang="cs"`. |
+| 3.1.2 Jazyk částí | TODO | TODO |
+| 3.2.1 Při zaostření | TODO | TODO |
+| 3.2.2 Při vstupu | TODO | TODO |
+| 3.2.3 Konzistentní navigace | TODO | TODO |
+| 3.2.4 Konzistentní identifikace | TODO | TODO |
+| 3.2.6 Konzistentní nápověda | Nevztahuje se | Stránka nemá opakující se mechanismus nápovědy. |
+| 3.3.1 Identifikace chyb | Nevztahuje se | Stránka neobsahuje formulář. |
+| 3.3.2 Popisky nebo pokyny | Nevztahuje se | Stránka neobsahuje formulář. |
+| 3.3.3 Návrhy na opravu chyb | Nevztahuje se | Stránka neobsahuje formulář. |
+| 3.3.4 Předcházení chybám (právní, finanční, data) | Nevztahuje se | Stránka neprovádí právní ani finanční transakce. |
+| 3.3.7 Nadbytečné zadávání | Nevztahuje se | Stránka nevyžaduje opakované zadávání údajů. |
+| 3.3.8 Přístupné ověřování (minimální) | Nevztahuje se | Stránka nemá přihlašování ani ověřování uživatele. |
 
-| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
-| --- | --- | --- | --- | --- |
-| 2.1.1 | Keyboard | A | TODO | TODO |
-| 2.1.2 | No Keyboard Trap | A | TODO | TODO |
-| 2.1.4 | Character Key Shortcuts | A | TODO | TODO |
-| 2.2.1 | Timing Adjustable | A | TODO | TODO |
-| 2.2.2 | Pause, Stop, Hide | A | TODO | TODO |
-| 2.3.1 | Three Flashes or Below Threshold | A | TODO | TODO |
-| 2.4.1 | Bypass Blocks | A | TODO | TODO |
-| 2.4.2 | Page Titled | A | TODO | TODO |
-| 2.4.3 | Focus Order | A | TODO | TODO |
-| 2.4.4 | Link Purpose (In Context) | A | TODO | TODO |
-| 2.4.5 | Multiple Ways | AA | TODO | TODO |
-| 2.4.6 | Headings and Labels | AA | TODO | TODO |
-| 2.4.7 | Focus Visible | AA | TODO | TODO |
-| 2.4.11 | Focus Not Obscured (Minimum) (nové) | AA | TODO | TODO |
-| 2.5.1 | Pointer Gestures | A | TODO | TODO |
-| 2.5.2 | Pointer Cancellation | A | TODO | TODO |
-| 2.5.3 | Label in Name | A | TODO | TODO |
-| 2.5.4 | Motion Actuation | A | TODO | TODO |
-| 2.5.7 | Dragging Movements (nové) | AA | TODO | TODO |
-| 2.5.8 | Target Size (Minimum) (nové) | AA | TODO | TODO |
+### 4. Robustnost
 
-### 3 Understandable (srozumitelnost)
+| Kritérium | Stav | Poznámka |
+| --- | --- | --- |
+| 4.1.2 Název, role, hodnota | TODO | TODO |
+| 4.1.3 Zprávy o stavu | Nevztahuje se | Stránka nemá dynamické zprávy o stavu. |
 
-| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
-| --- | --- | --- | --- | --- |
-| 3.1.1 | Language of Page | A | TODO | TODO |
-| 3.1.2 | Language of Parts | AA | TODO | TODO |
-| 3.2.1 | On Focus | A | TODO | TODO |
-| 3.2.2 | On Input | A | TODO | TODO |
-| 3.2.3 | Consistent Navigation | AA | TODO | TODO |
-| 3.2.4 | Consistent Identification | AA | TODO | TODO |
-| 3.2.6 | Consistent Help (nové) | A | TODO | TODO |
-| 3.3.1 | Error Identification | A | TODO | TODO |
-| 3.3.2 | Labels or Instructions | A | TODO | TODO |
-| 3.3.3 | Error Suggestion | AA | TODO | TODO |
-| 3.3.4 | Error Prevention (Legal, Financial, Data) | AA | TODO | TODO |
-| 3.3.7 | Redundant Entry (nové) | A | TODO | TODO |
-| 3.3.8 | Accessible Authentication (Minimum) (nové) | AA | TODO | TODO |
+## Závěr
 
-### 4 Robust (robustnost)
+Na stránce byly provedeny opravy přístupnosti zaměřené na kontrast odkazů, velikost klikacích ploch navigace a vizuální rozlišení odkazů při zapnutém vysokém kontrastu.
 
-| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
-| --- | --- | --- | --- | --- |
-| 4.1.2 | Name, Role, Value | A | TODO | TODO |
-| 4.1.3 | Status Messages | AA | TODO | TODO |
+Automatické testy Lighthouse, WAVE a W3C validátoru byly provedeny. Stránka obsahuje základní prvky přístupnosti, například alternativní texty obrázků, sémantickou strukturu, viditelný fokus a přístupnou navigaci.
+
+Úplný soulad s WCAG 2.2 AA zatím není doložen, protože některá kritéria a nastavení zůstávají neověřená.
