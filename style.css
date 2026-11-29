@@ -246,9 +246,7 @@ a:hover {
         color: var(--link-color);
         text-decoration: underline;
     }
-
-    :focus-visible {
-        outline: 3px solid white;
-        outline-offset: 3px;
-    }
+    h1, h2, h3 {
+    color: #ffffff;
+}
 }
