@@ -33,3 +33,7 @@ Rozděluje projekty do tří sloupců na širších obrazovkách.
 min-width: 80em
 
 Zvětšuje maximální šířku obsahu a upravuje rozložení projektů na širokých monitorech.
+
+## Nasazená verze
+
+https://ponchik83346.github.io/osobni-stranka/
