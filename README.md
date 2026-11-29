@@ -1,6 +1,6 @@
-prefers-color-scheme: dark:
+﻿prefers-color-scheme: dark:
 
-V rootu se změní proměnné tak, aby pozadí bylo tmavý.
+V rootu se změní proměnné tak, aby pozadí bylo tmavé.
 
 prefers-contrast: more
 
